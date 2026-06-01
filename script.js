@@ -1,4 +1,4 @@
-let tasks= [];
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 const activeContainer = document.getElementById("active-tasks");
 const completedcontainer = document.getElementById("completed-tasks");
 
@@ -13,7 +13,7 @@ document.getElementById("taskform").addEventListener("submit", function(event){
     
     // console.log(taskname);
     // console.log(date);
-    // console.log(priority);
+    // console.log(priority); 
     // console.log(comment);
 
     tasks.push({
@@ -23,6 +23,8 @@ document.getElementById("taskform").addEventListener("submit", function(event){
         comment:comment,
         status:0,
     });
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
     render();
 });
 
@@ -34,8 +36,12 @@ function render(){
     completedcontainer.innerHTML = "";
     
     tasks.forEach((task,index) => {
-     
-        activeContainer.innerHTML += `
+        console.log(task.status);
+        if(task.status==0){
+            
+
+             activeContainer.innerHTML += `
+             
         
 
         <div on class="flex gap-1vw ai-c jc-sb" style="background-color: red;">
@@ -61,7 +67,10 @@ function render(){
         `;
 
 
-        completedcontainer.innerHTML += `
+        }
+        else if(task.status==1){
+            
+            completedcontainer.innerHTML += `
         
 
         <div on class="flex gap-1vw ai-c jc-sb" style="background-color: blue;">
@@ -80,6 +89,12 @@ function render(){
         </div>
 
         `;
+            
+        }
+     
+       
+
+        
 
      });
 
@@ -91,10 +106,12 @@ function deletetask(index){
     // console.log(tasks);
     tasks.splice(index, 1);
     // console.log(tasks);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
     render();
 } 
 function completetask(index){
     tasks[index].status=1;
+    localStorage.setItem("tasks", JSON.stringify(tasks));
     render();
 }
-
+  render();
